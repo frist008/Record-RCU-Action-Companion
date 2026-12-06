@@ -3,7 +3,6 @@ package ua.frist008.action.record.features.premium
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,27 +14,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import ua.frist008.action.record.R
 import ua.frist008.action.record.core.ui.component.button.ButtonComponent
@@ -145,10 +142,10 @@ private fun ColumnScope.PremiumBadge() {
 @Composable
 private fun ColumnScope.PremiumBenefits() {
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 8.dp, top = 28.dp, end = 8.dp),
+            .padding(start = 8.dp, top = 16.dp, end = 8.dp),
     ) {
         BenefitRow(
             icon = Icons.AdsOff,
@@ -196,39 +193,35 @@ private fun ColumnScope.PremiumPurchase(
     onBuyClick: () -> Unit,
     onRestoreClick: () -> Unit,
 ) {
-    val buttonShape = 24.dp.shape
-
     ButtonComponent(
         text = stringResource(R.string.premium_buy_pattern, price),
-        style = AppTheme.typography.bodyLargeBold,
+        style = AppTheme.typography.titleMedium,
         colors = AppTheme.colors.accentButtonColors,
-        shape = buttonShape,
+        shape = 24.dp.shape,
         onClick = onBuyClick,
         modifier = Modifier
-            .padding(start = 8.dp, top = 24.dp, end = 8.dp)
+            .padding(start = 8.dp, top = 36.dp, end = 8.dp)
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .dropShadow(
-                shape = buttonShape,
-                shadow = Shadow(
-                    radius = 16.dp,
-                    color = AppTheme.colors.accentShadow,
-                    offset = DpOffset(x = 0.dp, y = 4.dp),
-                ),
-            ),
+            .heightIn(min = 48.dp),
     )
     Row(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 8.dp, top = 12.dp, end = 8.dp),
+            .padding(top = 6.dp, end = 8.dp),
     ) {
-        Text(
+        // The label lines up with the purchase button: the 12 dp padding of a text button reaches
+        // 4 dp past the 8 dp inset of the others
+        ButtonComponent(
             text = stringResource(R.string.premium_restore),
             style = AppTheme.typography.link,
+            colors = AppTheme.colors.transparentButtonColors,
+            contentPadding = ButtonDefaults.TextButtonContentPadding,
+            onClick = onRestoreClick,
             modifier = Modifier
-                .weight(1f)
-                .clickable(role = Role.Button, onClick = onRestoreClick),
+                .weight(weight = 1f, fill = false)
+                .offset(x = (-4).dp),
         )
         Text(
             text = stringResource(R.string.premium_via_play),

@@ -23,7 +23,7 @@ val Icons.Mic: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
         viewportHeight = 24f,
     ).apply {
         path(
-            fill = SolidColor(Color(0xFFE74C3C)),
+            fill = SolidColor(Color(0xFFF2665A)),
             pathFillType = PathFillType.EvenOdd,
         ) {
             moveTo(3.6f, 3.6f)
@@ -43,7 +43,7 @@ val Icons.Mic: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
             curveTo(8.19f, 1.8f, 9f, 2.61f, 9f, 3.6f)
             close()
         }
-        path(fill = SolidColor(Color(0xFFE74C3C))) {
+        path(fill = SolidColor(Color(0xFFF2665A))) {
             moveTo(1.8f, 12f)
             curveTo(1.8f, 11.5f, 1.4f, 11.1f, 0.9f, 11.1f)
             curveTo(0.4f, 11.1f, 0f, 11.5f, 0f, 12f)
