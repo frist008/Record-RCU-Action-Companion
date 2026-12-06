@@ -78,9 +78,11 @@ import ua.frist008.action.record.core.ui.theme.RootTheme
     val hint = Palette.WHITE_NEUTRAL
     val hintDim = Palette.WHITE_DIM
 
+    /** The title of a section of the settings */
+    val sectionLabel = Palette.PURPLE_PALE
+
     /** The box behind an icon that stands for what a purchase gives */
     val accent = Palette.PURPLE_ACCENT
-    val accentShadow = Palette.PURPLE_ACCENT_SHADOW
     val badge = Palette.BLUE_LIGHT
 
     /** The purple glow behind the logo of Premium, from its center out */
@@ -193,8 +195,8 @@ import ua.frist008.action.record.core.ui.theme.RootTheme
 
     val YELLOW_LIGHT = Color(0xFFF6BD60)
 
-    val RED_LIGHT = Color(0xFFE74C3C)
-    val RED_TRANSPARENT = Color(0x00E74C3C)
+    val RED_LIGHT = Color(0xFFF2665A)
+    val RED_TRANSPARENT = Color(0x00F2665A)
 
     val BLUE_LIGHT = Color(0xFF7AEFFF)
     val BLUE_LIGHT_GLOW = Color(0x477AEFFF)
@@ -204,13 +206,13 @@ import ua.frist008.action.record.core.ui.theme.RootTheme
     val PURPLE_LIGHT = Color(PreviewPalette.PURPLE_LIGHT_LONG)
     val PURPLE_ACCENT = Color(0xFF5E47D2)
     val PURPLE_ACCENT_GLOW = Color(0xB25E47D2)
-    val PURPLE_ACCENT_SHADOW = Color(0x8C5E47D2)
     val PURPLE_ACCENT_TRANSPARENT = Color(0x005E47D2)
+    val PURPLE_PALE = Color(0xFFC9BFFF)
 
     val SWITCH_TRACK_ON = PURPLE_ACCENT
     val SWITCH_THUMB_ON = Color(0xFF0F005D)
-    val SWITCH_TRACK_OFF = Color(0xFFE6E0E9)
-    val SWITCH_OUTLINE_OFF = Color(0xFF79747E)
+    val SWITCH_TRACK_OFF = Color(0xFF36343B)
+    val SWITCH_OUTLINE_OFF = Color(0xFF938F99)
 }
 
 @Immutable private object BrushPalette {

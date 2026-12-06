@@ -101,7 +101,6 @@ fun RecordSuccessScreen(
 
             SettingsAction(onSettingsClick)
         },
-        topAppBarHeight = 56.dp,
     ) { innerPadding ->
         // A phone too short for the screen scrolls it, the FPS keeping the height of its number
         Column(
@@ -444,7 +443,7 @@ private fun ColumnScope.FooterActions(
     onPauseClick: () -> Unit = {},
     onStopClick: () -> Unit,
 ) {
-    Row(modifier = Modifier.padding(20.dp)) {
+    Row(modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 20.dp, bottom = 20.dp)) {
         val circleModifier = Modifier.clip(CircleShape)
         val isRecordingVisible = buttonsState.isRecordingVisible
 
@@ -492,8 +491,10 @@ private fun ColumnScope.Ads(bannerLoadCallback: AdLoadCallback<BannerAd>, adSize
     // view is destroyed.
     key(adSize) {
         AndroidView(
+            // The record buttons stand farther from the banner, against a tap on it by mistake
             modifier = Modifier
                 .fillMaxWidth()
+                .padding(top = 24.dp)
                 .height(if (adSize == AdSize.BANNER) 50.dp else 100.dp),
             factory = { context ->
                 if (isInEditMode) {

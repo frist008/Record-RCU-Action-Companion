@@ -2,10 +2,13 @@ package ua.frist008.action.record.features.connection
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +26,7 @@ import ua.frist008.action.record.core.ui.component.button.ButtonComponent
 import ua.frist008.action.record.core.ui.component.progress.ColoredCircularProgressIndicator
 import ua.frist008.action.record.core.ui.resource.Icons
 import ua.frist008.action.record.core.ui.resource.svg.DevicesNotAvailable
+import ua.frist008.action.record.core.ui.resource.svg.DevicesNotFound
 import ua.frist008.action.record.core.ui.theme.AppTheme
 import ua.frist008.action.record.core.ui.theme.color.PreviewPalette
 import ua.frist008.action.record.features.connection.entity.ConnectionProgressState
@@ -76,6 +80,8 @@ private fun ConstraintLayoutScope.ConnectionProgressHeader(
 ) {
     val textRes = if (isLoading) R.string.device_searching else R.string.device_error_not_found
     val text = stringResource(textRes)
+    val searchImage = Icons.DevicesNotAvailable
+    val searchImageWidth = searchImage.defaultWidth
 
     Column(modifier = Modifier.Companion.constrainAs(descriptionAndImage, constrainBlock)) {
         Text(
@@ -85,12 +91,15 @@ private fun ConstraintLayoutScope.ConnectionProgressHeader(
                 .align(Alignment.CenterHorizontally)
                 .padding(top = 60.dp),
         )
+        // The parrot of the error stands in the place of the cat of the search, as high as it
         Image(
-            imageVector = Icons.DevicesNotAvailable,
+            imageVector = if (isLoading) searchImage else Icons.DevicesNotFound,
             contentDescription = text,
             modifier = Modifier.Companion
                 .padding(horizontal = 24.dp)
-                .padding(top = 56.dp),
+                .padding(top = 56.dp)
+                .widthIn(max = searchImageWidth)
+                .aspectRatio(ratio = searchImageWidth / searchImage.defaultHeight),
         )
     }
 }
@@ -127,6 +136,7 @@ private fun ConstraintLayoutScope.ConnectionProgressFooter(
         text = stringResource(R.string.device_error_more),
         style = AppTheme.typography.link,
         colors = AppTheme.colors.transparentButtonColors,
+        contentPadding = ButtonDefaults.TextButtonContentPadding,
         onClick = onCLick,
         modifier = Modifier
             .constrainAs(link, constrainBlock)

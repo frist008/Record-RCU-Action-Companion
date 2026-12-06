@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
@@ -179,20 +178,14 @@ private fun ColumnScope.PrivacySection(actions: SettingsActions) {
 
 @Composable
 private fun ColumnScope.SectionHeader(title: String) {
-    Row(
+    Text(
+        text = title,
+        style = AppTheme.typography.titleSmall,
+        color = AppTheme.colors.sectionLabel,
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 16.dp, top = 30.dp, end = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(text = title, style = AppTheme.typography.bodyLarge)
-        HorizontalDivider(
-            modifier = Modifier.weight(1f),
-            thickness = 1.dp,
-            color = AppTheme.colors.onBackground,
-        )
-    }
+    )
 }
 
 @Composable
