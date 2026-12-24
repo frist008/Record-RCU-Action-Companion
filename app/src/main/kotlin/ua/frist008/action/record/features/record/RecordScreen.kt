@@ -9,14 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.keepScreenOn
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import ua.frist008.action.record.core.ui.UIState
@@ -25,7 +24,6 @@ import ua.frist008.action.record.features.record.entity.RecordSuccessState
 
 @Composable
 fun RecordScreen(viewModel: RecordViewModel = hiltViewModel()) {
-    val view = LocalView.current
     val window = LocalActivity.current?.window
     val state by viewModel.state.collectAsState()
     val successState = state as? RecordSuccessState
@@ -35,6 +33,7 @@ fun RecordScreen(viewModel: RecordViewModel = hiltViewModel()) {
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .keepScreenOn()
             .pointerInput(viewModel) {
                 awaitEachGesture {
                     val down = awaitFirstDown(
@@ -76,15 +75,6 @@ fun RecordScreen(viewModel: RecordViewModel = hiltViewModel()) {
             is UIState.Progress -> RecordProgressScreen()
             else -> unsupportedUI()
         }
-    }
-
-    SideEffect {
-        view.keepScreenOn = true
-    }
-
-    DisposableEffect(viewModel) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
     }
 
     DisposableEffect(window, dimBrightness) {

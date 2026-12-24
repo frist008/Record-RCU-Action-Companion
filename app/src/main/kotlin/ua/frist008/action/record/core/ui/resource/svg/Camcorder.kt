@@ -23,7 +23,7 @@ val Icons.Camcorder: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
         viewportHeight = 24f,
     ).apply {
         path(
-            fill = SolidColor(Color(0xFFE74C3C)),
+            fill = SolidColor(Color(0xFFF2665A)),
             pathFillType = PathFillType.EvenOdd,
         ) {
             moveTo(16.5f, 13.44f)

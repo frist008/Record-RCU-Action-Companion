@@ -2,6 +2,7 @@ package ua.frist008.action.record.core.ui.component.button
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -28,11 +29,13 @@ fun ButtonComponent(
     style: TextStyle = AppTheme.typography.labelLarge,
     colors: ButtonColors = AppTheme.colors.buttonColors,
     shape: Shape = ButtonDefaults.shape,
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     onClick: () -> Unit,
 ) {
     Button(
         onClick = onClick,
         colors = colors,
+        contentPadding = contentPadding,
         modifier = modifier.clip(shape),
         content = {
             Text(
