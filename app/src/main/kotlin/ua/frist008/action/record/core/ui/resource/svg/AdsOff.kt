@@ -33,16 +33,16 @@ val Icons.AdsOff: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
                 verticalLineTo(24f)
                 horizontalLineTo(0f)
                 close()
-                moveTo(4.41f, 1.59f)
-                arcTo(2f, 2f, 0f, false, false, 1.59f, 4.41f)
-                lineTo(19.59f, 22.41f)
-                arcTo(2f, 2f, 0f, false, false, 22.41f, 19.59f)
+                moveTo(4.77f, 1.23f)
+                arcTo(2.5f, 2.5f, 0f, false, false, 1.23f, 4.77f)
+                lineTo(19.23f, 22.77f)
+                arcTo(2.5f, 2.5f, 0f, false, false, 22.77f, 19.23f)
                 close()
             },
         ) {
             path(
                 stroke = SolidColor(Color(0xFFF1F2F2)),
-                strokeLineWidth = 1.6f,
+                strokeLineWidth = 2f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
             ) {
@@ -71,7 +71,7 @@ val Icons.AdsOff: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
         }
         path(
             stroke = SolidColor(Color(0xFFF1F2F2)),
-            strokeLineWidth = 1.6f,
+            strokeLineWidth = 2f,
             strokeLineCap = StrokeCap.Round,
         ) {
             moveTo(3f, 3f)
