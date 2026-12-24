@@ -4,7 +4,6 @@ import androidx.compose.material3.Typography
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import ua.frist008.action.record.core.ui.theme.AppTheme
 
@@ -72,9 +71,6 @@ private val BodySmallStyle: TextStyle = LocalTypography.bodySmall.copy(
 private val LabelLargeStyle: TextStyle = LocalTypography.labelLarge.copy(
     color = AppTheme.colors.onBackground,
 )
-private val LabelLargeBoldStyle: TextStyle = LabelLargeStyle.copy(
-    fontWeight = FontWeight.Bold,
-)
 private val LabelMediumStyle: TextStyle = LocalTypography.labelMedium.copy(
     color = AppTheme.colors.onBackground,
 )
@@ -117,15 +113,12 @@ private val LabelSmallStyle: TextStyle = LocalTypography.labelSmall.copy(
     val bodyMedium: TextStyle = materialTypography.bodyMedium
     val bodySmall: TextStyle = materialTypography.bodySmall
     val labelLarge: TextStyle = materialTypography.labelLarge
-    val labelLargeBold: TextStyle = LabelLargeBoldStyle
     val labelMedium: TextStyle = materialTypography.labelMedium
     val labelSmall: TextStyle = materialTypography.labelSmall
 
+    /** The label of a text button, such as the link that finds out more */
     val link: TextStyle by lazy(LazyThreadSafetyMode.NONE) {
-        materialTypography.bodyMedium.merge(
-            color = AppTheme.colors.link,
-            textDecoration = TextDecoration.Underline,
-        )
+        materialTypography.labelLarge.merge(color = AppTheme.colors.link)
     }
 
     override operator fun invoke(): Typography = materialTypography

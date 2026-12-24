@@ -102,7 +102,6 @@ private fun ColumnScope.ConnectionPermissionButton(
 
     ButtonComponent(
         text = stringResource(textRes),
-        style = AppTheme.typography.labelLargeBold,
         colors = AppTheme.colors.accentButtonColors,
         onClick = if (isDenied) onSettingsClick else onContinueClick,
     )

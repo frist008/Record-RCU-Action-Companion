@@ -1,7 +1,6 @@
 package ua.frist008.action.record.features.settings
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import ua.frist008.action.record.BuildConfig
 import ua.frist008.action.record.R
+import ua.frist008.action.record.core.ui.component.button.ButtonComponent
 import ua.frist008.action.record.core.ui.component.root.DefaultScaffold
 import ua.frist008.action.record.core.ui.resource.Icons
 import ua.frist008.action.record.core.ui.resource.svg.AppLogo
@@ -86,30 +87,23 @@ private fun AboutSuccessScreen(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(modifier = Modifier.height(40.dp))
-        LinkText(
+        Spacer(modifier = Modifier.height(28.dp))
+        ButtonComponent(
             text = stringResource(R.string.settings_about_privacy_policy),
+            style = AppTheme.typography.link,
+            colors = AppTheme.colors.transparentButtonColors,
+            contentPadding = ButtonDefaults.TextButtonContentPadding,
             onClick = onPrivacyPolicyClick,
         )
-        LinkText(
+        Spacer(modifier = Modifier.height(8.dp))
+        ButtonComponent(
             text = stringResource(R.string.settings_about_licenses),
+            style = AppTheme.typography.link,
+            colors = AppTheme.colors.transparentButtonColors,
+            contentPadding = ButtonDefaults.TextButtonContentPadding,
             onClick = onLicensesClick,
         )
     }
-}
-
-/** A link of the screen «About»: underlined and centred, touched 8 dp above and below the text */
-@Composable
-private fun LinkText(text: String, onClick: () -> Unit) {
-    Text(
-        text = text,
-        style = AppTheme.typography.link,
-        textAlign = TextAlign.Center,
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-    )
 }
 
 @Preview(
